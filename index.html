@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadoras y fuentes · ¿Cómo me afecta?</title>
+<meta name="description" content="Calcula cuánto te sube la hipoteca con el euríbor, tu indemnización por despido y cuánto ha subido tu vivienda. Con las fuentes oficiales.">
+<meta property="og:title" content="¿Cuánto te sube la hipoteca? Calcúlalo en 10 segundos">
+<meta property="og:description" content="Calculadoras con datos oficiales (Banco de España, INE, BCE) de @comomeafecta.">
+<style>
+  :root{
+    --bg:#f6f1e7; --papel:#fffdf8; --tinta:#1b1b1b; --gris:#6b665e; --linea:#e3dccd;
+    --rojo:#d7362b; --azul:#24466e; --verde:#2f7d4f; --amarillo:#f2c230;
+    --radio:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--tinta);
+    font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .marca{font-weight:900;font-size:20px;letter-spacing:-.02em;text-decoration:none;color:var(--tinta)}
+  .marca b{color:var(--rojo)}
+  .btn-ig{display:inline-flex;align-items:center;gap:6px;background:var(--tinta);color:#fff;text-decoration:none;
+    font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;white-space:nowrap}
+  h1{font-size:28px;line-height:1.15;margin:6px 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--gris);margin:0 0 16px}
+  nav.tabs{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 16px;padding:0 16px 4px;scrollbar-width:none}
+  nav.tabs a{flex:none;text-decoration:none;color:var(--tinta);background:var(--papel);border:1px solid var(--linea);
+    padding:8px 14px;border-radius:999px;font-weight:600;font-size:15px}
+  .card{background:var(--papel);border:1px solid var(--linea);border-radius:var(--radio);padding:20px 18px;margin-bottom:18px;
+    box-shadow:0 1px 0 rgba(0,0,0,.03)}
+  .card h2{font-size:22px;line-height:1.2;margin:0 0 4px;letter-spacing:-.01em}
+  .card .intro{color:var(--gris);margin:0 0 16px;font-size:15px}
+  .campos{display:grid;grid-template-columns:1fr 1fr;gap:12px 12px}
+  .campo{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .campo.ancho{grid-column:1/-1}
+  label{font-weight:700;font-size:14px}
+  .ayuda{color:var(--gris);font-size:12.5px}
+  .input{display:flex;align-items:center;border:1.5px solid var(--linea);border-radius:12px;background:#fff;overflow:hidden}
+  .input:focus-within{border-color:var(--azul)}
+  .input input,.input select{flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;font:inherit;font-size:18px;font-weight:600;
+    padding:11px 12px;color:var(--tinta)}
+  .input span{padding:0 12px;color:var(--gris);font-weight:600}
+  select{appearance:none;-webkit-appearance:none}
+  .resultado{margin-top:18px;border-radius:14px;background:var(--tinta);color:#fff;padding:18px}
+  .resultado .grande{font-size:30px;line-height:1.1;font-weight:900;letter-spacing:-.02em;margin-bottom:12px}
+  .resultado .grande em{font-style:normal;color:var(--amarillo)}
+  .resultado .grande em.baja{color:#7fd6a0}
+  .fila{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px dashed rgba(255,255,255,.18);font-size:15.5px}
+  .fila b{white-space:nowrap}
+  .nota{color:var(--gris);font-size:13px;margin:12px 0 0}
+  .aviso-fija{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:#eef4ea;color:#24502f;font-size:14px}
+  .compartir{display:flex;gap:10px;margin-top:14px}
+  .compartir button,.compartir a{flex:1;text-align:center;border:1.5px solid var(--tinta);background:transparent;color:var(--tinta);
+    font:inherit;font-weight:700;font-size:15px;padding:10px;border-radius:12px;cursor:pointer;text-decoration:none}
+  .compartir .lleno{background:var(--rojo);border-color:var(--rojo);color:#fff}
+  .datos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+  .dato{background:var(--papel);border:1px solid var(--linea);border-radius:12px;padding:10px}
+  .dato small{display:block;color:var(--gris);font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+  .dato strong{display:block;font-size:20px;font-weight:900;letter-spacing:-.02em}
+  .dato span{display:block;font-size:12px;color:var(--gris)}
+  .rojo{color:var(--rojo)}
+  .fuentes a{display:block;text-decoration:none;color:var(--tinta);padding:12px 0;border-top:1px solid var(--linea)}
+  .fuentes a:first-of-type{border-top:0}
+  .fuentes a b{display:block}
+  .fuentes a span{color:var(--gris);font-size:14px}
+  .fuentes a i{font-style:normal;color:var(--azul);font-weight:700;font-size:14px}
+  .seguir{text-align:center;background:var(--rojo);color:#fff;border:0}
+  .seguir h2{color:#fff}
+  .seguir p{margin:0 0 14px;opacity:.95}
+  .seguir a{display:inline-block;background:#fff;color:var(--rojo);font-weight:900;text-decoration:none;padding:12px 22px;border-radius:999px;font-size:17px}
+  footer{color:var(--gris);font-size:12.5px;text-align:center;margin-top:8px}
+  @media (max-width:380px){.campos{grid-template-columns:1fr}.datos{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <a class="marca" href="https://www.instagram.com/comomeafecta/">¿Cómo me <b>afecta</b>?</a>
+    <a class="btn-ig" href="https://www.instagram.com/comomeafecta/">Seguir en Instagram</a>
+  </header>
+
+  <h1>¿Cuánto te toca a ti? Calcúlalo en 10 segundos</h1>
+  <p class="sub">Con los datos oficiales que usamos en los vídeos. Cambia los números por los tuyos.</p>
+
+  <nav class="tabs">
+    <a href="#hipoteca">🏠 Hipoteca</a>
+    <a href="#despido">💼 Despido</a>
+    <a href="#vivienda">📈 Precio vivienda</a>
+    <a href="#fuentes">📎 Fuentes</a>
+  </nav>
+
+  <!-- HIPOTECA -->
+  <section class="card" id="hipoteca">
+    <h2>¿Cuánto te sube la hipoteca?</h2>
+    <p class="intro">Para hipotecas variables. Viene con el ejemplo del vídeo: 150.000 € a 25 años, euríbor + 1.</p>
+    <div class="campos">
+      <div class="campo ancho"><label for="h-capital">Lo que te queda por pagar</label>
+        <div class="input"><input id="h-capital" inputmode="numeric" value="150.000"><span>€</span></div></div>
+      <div class="campo"><label for="h-anos">Años que te quedan</label>
+        <div class="input"><input id="h-anos" inputmode="decimal" value="25"><span>años</span></div></div>
+      <div class="campo"><label for="h-dif">Diferencial</label>
+        <div class="input"><input id="h-dif" inputmode="decimal" value="1"><span>%</span></div>
+        <div class="ayuda">El «euríbor + 1» de tu escritura.</div></div>
+      <div class="campo"><label for="h-ant">Euríbor anterior</label>
+        <div class="input"><input id="h-ant" inputmode="decimal" value="2,217"><span>%</span></div>
+        <div class="ayuda">Nov. 2025: 2,217 %</div></div>
+      <div class="campo"><label for="h-nue">Euríbor nuevo</label>
+        <div class="input"><input id="h-nue" inputmode="decimal" value="3,314"><span>%</span></div>
+        <div class="ayuda">Nov. 2026: 3,314 %</div></div>
+    </div>
+    <div class="resultado" aria-live="polite">
+      <div class="grande" id="h-titulo">—</div>
+      <div class="fila"><span>Cuota antes</span><b id="h-c1">—</b></div>
+      <div class="fila"><span>Cuota ahora</span><b id="h-c2">—</b></div>
+      <div class="fila"><span>Diferencia al año</span><b id="h-anual">—</b></div>
+      <div class="fila"><span>Si el euríbor sube 0,25 más</span><b id="h-sens">—</b></div>
+    </div>
+    <p class="aviso-fija">¿Hipoteca fija? Tu cuota no cambia con el euríbor.</p>
+    <p class="nota">Sistema francés (cuota constante), sin seguros ni productos vinculados. Tu banco usa el euríbor del mes que diga tu escritura.</p>
+    <div class="compartir">
+      <button class="lleno" data-compartir="hipoteca">Mándaselo a quien tenga hipoteca</button>
+    </div>
+  </section>
+
+  <!-- DESPIDO -->
+  <section class="card" id="despido">
+    <h2>¿Cuánto te toca si te despiden?</h2>
+    <p class="intro">Estimación según el Estatuto de los Trabajadores.</p>
+    <div class="campos">
+      <div class="campo ancho"><label for="d-sal">Sueldo bruto al año</label>
+        <div class="input"><input id="d-sal" inputmode="numeric" value="24.000"><span>€</span></div>
+        <div class="ayuda">Con las pagas extra. 1.714 € × 14 pagas = 24.000 €.</div></div>
+      <div class="campo ancho"><label for="d-tipo">Tipo de despido</label>
+        <div class="input"><select id="d-tipo">
+          <option value="improcedente">Improcedente — 33 días por año</option>
+          <option value="objetivo">Objetivo (causas económicas…) — 20 días por año</option>
+          <option value="temporal">Fin de contrato temporal — 12 días por año</option>
+        </select></div></div>
+      <div class="campo"><label for="d-ini">Empezaste</label>
+        <div class="input"><input id="d-ini" type="date" value="2020-01-01"></div></div>
+      <div class="campo"><label for="d-fin">Te despiden</label>
+        <div class="input"><input id="d-fin" type="date"></div></div>
+    </div>
+    <div class="resultado" aria-live="polite">
+      <div class="grande" id="d-titulo">—</div>
+      <div class="fila"><span>Antigüedad</span><b id="d-ant">—</b></div>
+      <div class="fila"><span>Sueldo por día</span><b id="d-dia">—</b></div>
+      <div class="fila"><span>Días de indemnización</span><b id="d-dias">—</b></div>
+    </div>
+    <p class="nota" id="d-nota"></p>
+    <div class="compartir">
+      <button class="lleno" data-compartir="despido">Mándaselo a quien lo necesite</button>
+    </div>
+  </section>
+
+  <!-- VIVIENDA -->
+  <section class="card" id="vivienda">
+    <h2>¿Cuánto ha subido tu piso en un año?</h2>
+    <p class="intro">Con la subida media del INE (3.er trimestre de 2026). Es una media: tu zona puede ir distinta.</p>
+    <div class="campos">
+      <div class="campo ancho"><label for="v-precio">Lo que costaba hace un año</label>
+        <div class="input"><input id="v-precio" inputmode="numeric" value="200.000"><span>€</span></div></div>
+      <div class="campo ancho"><label for="v-tipo">Tipo de vivienda</label>
+        <div class="input"><select id="v-tipo">
+          <option value="11.9">Todas — +11,9 %</option>
+          <option value="12.1">Segunda mano — +12,1 %</option>
+          <option value="10.4">Nueva — +10,4 %</option>
+        </select></div></div>
+    </div>
+    <div class="resultado" aria-live="polite">
+      <div class="grande" id="v-titulo">—</div>
+      <div class="fila"><span>Subida en euros</span><b id="v-sube">—</b></div>
+    </div>
+    <p class="nota">El índice mide la compraventa de vivienda libre en toda España, no el alquiler. Por comunidades va de +9,2 % (País Vasco) a +16,7 % (Ceuta).</p>
+  </section>
+
+  <!-- DATOS -->
+  <div class="datos">
+    <div class="dato"><small>Euríbor</small><strong>3,314 %</strong><span class="rojo">+1,097 en un año</span></div>
+    <div class="dato"><small>Vivienda</small><strong class="rojo">+11,9 %</strong><span>INE, 3T 2026</span></div>
+    <div class="dato"><small>BCE</small><strong>2,65 %</strong><span>Decide el 17 dic.</span></div>
+  </div>
+
+  <!-- FUENTES -->
+  <section class="card fuentes" id="fuentes">
+    <h2>Fuentes oficiales</h2>
+    <p class="intro">Cada cifra de los vídeos sale de aquí.</p>
+    <a href="https://www.bde.es/wbe/es/estadisticas/temas/tipos-interes/tipos-referencia-oficiales/" rel="noopener">
+      <b>Banco de España · Tipos de referencia</b><span>El euríbor de cada mes, el que usa tu banco.</span> <i>Ver →</i></a>
+    <a href="https://www.boe.es/" rel="noopener">
+      <b>BOE · Euríbor de noviembre de 2026</b><span>La resolución que lo fija en el 3,314 %.</span> <i>Ver →</i></a>
+    <a href="https://www.ine.es/dyngs/INEbase/es/operacion.htm?c=Estadistica_C&cid=1254736152838&menu=ultiDatos&idp=1254735976607" rel="noopener">
+      <b>INE · Índice de Precios de Vivienda</b><span>3.er trimestre de 2026: +11,9 %.</span> <i>Ver →</i></a>
+    <a href="https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.es.html" rel="noopener">
+      <b>BCE · Calendario de reuniones</b><span>Próxima decisión de tipos: 17 de diciembre de 2026.</span> <i>Ver →</i></a>
+    <a href="https://www.poderjudicial.es/cgpj/es/Servicios/Utilidades/Calculo-de-indemnizaciones-por-extincion-de-contrato-de-trabajo/" rel="noopener">
+      <b>Poder Judicial · Calculadora oficial de despido</b><span>Para el cálculo exacto de tu caso.</span> <i>Ver →</i></a>
+  </section>
+
+  <section class="card seguir">
+    <h2>¿Te ha servido?</h2>
+    <p>Cada semana te traduzco a euros lo que sale en el BOE y en las noticias. 90 % hechos, 10 % opinión.</p>
+    <a href="https://www.instagram.com/comomeafecta/">Seguir a @comomeafecta</a>
+  </section>
+
+  <footer>Datos a 9 de diciembre de 2026. Son estimaciones orientativas, no asesoramiento financiero ni legal.</footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const num = s => { s = String(s).trim().replace(/\s|€|%/g,''); if (/,/.test(s)) s = s.replace(/\./g,'').replace(',', '.'); else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g,''); const n = parseFloat(s); return isFinite(n) ? n : NaN; };
+const eur = (n, d=0) => n.toLocaleString('es-ES', {minimumFractionDigits:d, maximumFractionDigits:d, useGrouping:true}) + ' €';
+const signo = (n, d=0) => (n >= 0 ? '+' : '−') + eur(Math.abs(n), d);
+
+function cuota(capital, anos, tin){
+  const n = Math.round(anos * 12), r = tin / 100 / 12;
+  if (!(capital > 0) || !(n > 0)) return NaN;
+  return r === 0 ? capital / n : capital * r / (1 - Math.pow(1 + r, -n));
+}
+
+function hipoteca(){
+  const cap = num($('h-capital').value), anos = num($('h-anos').value), dif = num($('h-dif').value);
+  const ant = num($('h-ant').value), nue = num($('h-nue').value);
+  const c1 = cuota(cap, anos, ant + dif), c2 = cuota(cap, anos, nue + dif), c3 = cuota(cap, anos, nue + dif + 0.25);
+  if (![c1, c2, c3].every(isFinite)) { $('h-titulo').textContent = 'Revisa los datos'; return; }
+  const d = Math.round(c2) - Math.round(c1);
+  $('h-titulo').innerHTML = d >= 0 ? `Pagas <em>${eur(d)} más</em> al mes` : `Pagas <em class="baja">${eur(-d)} menos</em> al mes`;
+  $('h-c1').textContent = eur(c1) + ' / mes';
+  $('h-c2').textContent = eur(c2) + ' / mes';
+  $('h-anual').textContent = signo((c2 - c1) * 12);
+  $('h-sens').textContent = signo(c3 - c2) + ' / mes';
+}
+
+function despido(){
+  const sal = num($('d-sal').value), tipo = $('d-tipo').value;
+  const ini = new Date($('d-ini').value), fin = new Date($('d-fin').value);
+  if (!(sal > 0) || isNaN(ini) || isNaN(fin) || fin <= ini) { $('d-titulo').textContent = 'Revisa los datos'; return; }
+  const DIA = 86400000, corte = new Date('2012-02-12');
+  const diario = sal / 365, mens = sal / 12;
+  let dias, nota;
+  if (tipo === 'improcedente') {
+    const antes = Math.max(0, (Math.min(fin, corte) - ini) / DIA) / 365;
+    const despues = Math.max(0, (fin - Math.max(ini, corte)) / DIA) / 365;
+    const d45 = antes * 45, d33 = despues * 33;
+    const tope = d45 > 720 ? Math.min(d45, 1260) : 720;
+    dias = Math.min(d45 + d33, tope);
+    nota = 'Lo trabajado antes del 12/02/2012 cuenta a 45 días por año; lo de después, a 33. Tope: 24 mensualidades (hasta 42 si lo anterior a 2012 ya pasaba de 24).';
+  } else if (tipo === 'objetivo') {
+    dias = Math.min((fin - ini) / DIA / 365 * 20, 360);
+    nota = 'Despido objetivo: 20 días por año, con un tope de 12 mensualidades.';
+  } else {
+    dias = (fin - ini) / DIA / 365 * 12;
+    nota = 'Fin de contrato temporal: 12 días por año trabajado.';
+  }
+  const total = dias * diario;
+  // antigüedad en años y meses
+  let m = (fin.getFullYear() - ini.getFullYear()) * 12 + (fin.getMonth() - ini.getMonth());
+  if (fin.getDate() < ini.getDate()) m--;
+  const a = Math.floor(m / 12), mm = m % 12;
+  $('d-titulo').innerHTML = `Te tocarían unos <em>${eur(total)}</em>`;
+  $('d-ant').textContent = `${a} ${a === 1 ? 'año' : 'años'} y ${mm} ${mm === 1 ? 'mes' : 'meses'}`;
+  $('d-dia').textContent = eur(diario, 2);
+  $('d-dias').textContent = dias.toLocaleString('es-ES', {maximumFractionDigits:1});
+  $('d-nota').innerHTML = nota + ' Es una estimación: para tu caso exacto, la <a href="https://www.poderjudicial.es/cgpj/es/Servicios/Utilidades/Calculo-de-indemnizaciones-por-extincion-de-contrato-de-trabajo/">calculadora del Poder Judicial</a>.';
+}
+
+function vivienda(){
+  const p = num($('v-precio').value), pct = parseFloat($('v-tipo').value);
+  if (!(p > 0)) { $('v-titulo').textContent = 'Revisa el precio'; return; }
+  const hoy = Math.round(p * (1 + pct / 100) / 50) * 50;
+  $('v-titulo').innerHTML = `Hoy costaría unos <em>${eur(hoy)}</em>`;
+  $('v-sube').textContent = signo(hoy - p);
+}
+
+// Miles con punto mientras escribes (campos de euros)
+['h-capital','d-sal','v-precio'].forEach(id => {
+  $(id).addEventListener('blur', e => { const n = num(e.target.value); if (isFinite(n)) e.target.value = Math.round(n).toLocaleString('es-ES', {useGrouping:true}); });
+});
+
+$('d-fin').value = new Date().toISOString().slice(0, 10);
+document.querySelectorAll('#hipoteca input').forEach(el => el.addEventListener('input', hipoteca));
+document.querySelectorAll('#despido input, #despido select').forEach(el => el.addEventListener('input', despido));
+document.querySelectorAll('#vivienda input, #vivienda select').forEach(el => el.addEventListener('input', vivienda));
+hipoteca(); despido(); vivienda();
+
+// Compartir
+document.querySelectorAll('[data-compartir]').forEach(b => b.addEventListener('click', async () => {
+  const url = location.href.split('#')[0] + '#' + b.dataset.compartir;
+  const textos = {hipoteca: '¿Cuánto te sube la hipoteca con el euríbor? Calcúlalo aquí:', despido: '¿Cuánto te toca si te despiden? Calcúlalo aquí:'};
+  const datos = {title: '¿Cómo me afecta?', text: textos[b.dataset.compartir], url};
+  try {
+    if (navigator.share) await navigator.share(datos);
+    else { await navigator.clipboard.writeText(datos.text + ' ' + url); b.textContent = '¡Enlace copiado!'; }
+  } catch (_) {}
+}));
+</script>
+</body>
+</html>
